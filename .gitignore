@@ -28,6 +28,7 @@ Thumbs.db
 
 # Project specific
 outputs/
+samples/
 slurm-output/
 *.log
 
