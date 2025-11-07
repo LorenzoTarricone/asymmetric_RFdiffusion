@@ -1,0 +1,30 @@
+# Config for sampling symmetric assemblies.
+
+defaults:
+  - _self_
+  - base
+
+inference:
+  # Symmetry to sample
+  # Available symmetries:
+  # - Cyclic symmetry (C_n) # call as c5
+  # - Dihedral symmetry (D_n) # call as d5
+  # - Tetrahedral symmetry # call as tetrahedral
+  # - Octahedral symmetry # call as octahedral
+  # - Icosahedral symmetry # call as icosahedral
+  symmetry: icosahedral
+
+  # Write multi-model PDB trajectories (Xt-1 and pX0) during inference
+  write_trajectory: true
+
+  # Set to true for computational efficiency 
+  # to avoid memory overhead of modeling all subunits.
+  model_only_neighbors: False
+
+  # Output directory of samples.
+  output_prefix: outputs/icosahedral
+
+contigmap:
+  # Specify a single integer value to sample unconditionally.
+  # Must be evenly divisible by the number of chains in the symmetry.
+  contigs: ['600']
